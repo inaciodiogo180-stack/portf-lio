@@ -4,58 +4,95 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Diogo Inácio | Front-End Developer</title>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
-    body { background: #0f172a; color: #f8fafc; line-height: 1.6; padding: 2rem; }
-    .container { max-width: 800px; margin: 0 auto; }
-    header { text-align: center; padding: 3rem 0; border-bottom: 1px solid #334155; }
-    h1 { font-size: 2.5rem; color: #38bdf8; }
-    .subtitle { font-size: 1.2rem; color: #94a3b8; margin-top: 0.5rem; }
-    section { margin: 2.5rem 0; }
-    h2 { color: #38bdf8; margin-bottom: 1rem; font-size: 1.5rem; }
-    .skills { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-    .skill-tag { background: #1e293b; border: 1px solid #38bdf8; padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.9rem; }
-    .card { background: #1e293b; padding: 1.5rem; border-radius: 10px; margin-bottom: 1rem; border-left: 4px solid #38bdf8; }
-    .card h3 { margin-bottom: 0.5rem; }
-    footer { text-align: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #334155; color: #94a3b8; }
-    a { color: #38bdf8; text-decoration: none; }
+    :root {
+      --bg: #0b1120;
+      --card: #1e293b;
+      --primary: #38bdf8;
+      --accent: #818cf8;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    nav { display: flex; justify-content: space-between; align-items: center; max-width: 1000px; margin: 0 auto; padding: 1.5rem 2rem; }
+    .logo { font-weight: 700; font-size: 1.25rem; color: var(--primary); }
+    .nav-links a { color: var(--text); text-decoration: none; margin-left: 1.5rem; font-size: 0.95rem; transition: 0.3s; }
+    .nav-links a:hover { color: var(--primary); }
+    .hero { max-width: 1000px; margin: 2rem auto; padding: 3rem 2rem; text-align: center; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border-radius: 16px; border: 1px solid #334155; }
+    .badge { display: inline-block; background: rgba(56, 189, 248, 0.15); color: var(--primary); padding: 0.35rem 1rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem; }
+    h1 { font-size: 2.8rem; margin-bottom: 0.75rem; background: linear-gradient(to right, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: var(--muted); max-width: 600px; margin: 0 auto 2rem; font-size: 1.1rem; }
+    .btn { display: inline-block; background: var(--primary); color: #0f172a; padding: 0.75rem 1.75rem; border-radius: 8px; font-weight: 600; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; margin: 0.25rem; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(56, 189, 248, 0.25); }
+    .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
+    .container { max-width: 1000px; margin: 3rem auto; padding: 0 2rem; }
+    h2 { font-size: 1.75rem; margin-bottom: 1.5rem; border-left: 4px solid var(--primary); padding-left: 0.75rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .card { background: var(--card); padding: 1.75rem; border-radius: 12px; border: 1px solid #334155; transition: transform 0.3s, border-color 0.3s; }
+    .card:hover { transform: translateY(-5px); border-color: var(--primary); }
+    .card h3 { color: var(--primary); margin-bottom: 0.5rem; }
+    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
+    .tags span { display: inline-block; background: #0f172a; color: var(--accent); padding: 0.25rem 0.65rem; border-radius: 6px; font-size: 0.8rem; margin-right: 0.4rem; margin-bottom: 0.4rem; }
+    footer { text-align: center; padding: 2.5rem; border-top: 1px solid #1e293b; color: var(--muted); margin-top: 4rem; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Diogo Inácio</h1>
-      <p class="subtitle">Junior Front-End Web Developer | Luanda, Angola</p>
-    </header>
+  <nav>
+    <div class="logo">&lt;DiogoInácio /&gt;</div>
+    <div class="nav-links">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="https://github.com" target="_blank">GitHub</a>
+    </div>
+  </nav>
 
-    <section>
-      <h2>About Me</h2>
-      <p>Aspiring Front-End Developer passionate about building clean, responsive, and accessible websites. Currently focused on mastering modern web technologies and seeking remote opportunities to contribute and grow.</p>
-    </section>
+  <section class="hero">
+    <span class="badge">Available for Remote Opportunities</span>
+    <h1>Front-End Web Developer</h1>
+    <p>Hi, I'm Diogo Inácio from Luanda, Angola. I build modern, responsive, and user-focused web applications with HTML5, CSS3, JavaScript, and React.</p>
+    <a href="#projects" class="btn">View My Projects</a>
+    <a href="mailto:inaciodiogo180@gmail.com" class="btn btn-outline">Contact Me</a>
+  </section>
 
-    <section>
-      <h2>Technical Skills</h2>
-      <div class="skills">
-        <span class="skill-tag">HTML5</span>
-        <span class="skill-tag">CSS3</span>
-        <span class="skill-tag">JavaScript</span>
-        <span class="skill-tag">React (Learning)</span>
-        <span class="skill-tag">Git & GitHub</span>
-        <span class="skill-tag">Responsive Design</span>
-      </div>
-    </section>
-
-    <section>
-      <h2>Projects</h2>
+  <div class="container" id="projects">
+    <h2>Featured Projects</h2>
+    <div class="grid">
       <div class="card">
-        <h3>Personal Developer Portfolio</h3>
-        <p>Responsive web portfolio built with semantic HTML5 and modern CSS3, hosted on GitHub Pages.</p>
+        <h3>Portal Visão Escolar</h3>
+        <p>Web platform designed to map and highlight private health schools, helping students find accurate institutional information.</p>
+        <div class="tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div>
       </div>
-    </section>
-
-    <footer>
-      <p>Contact: <a href="mailto:inaciodiogo180@gmail.com">inaciodiogo180@gmail.com</a> | <a href="https://github.com" target="_blank">GitHub</a></p>
-    </footer>
+      <div class="card">
+        <h3>Brand-Marca</h3>
+        <p>Digital showcase platform dedicated to supporting and promoting athletes' careers with modern responsive layouts.</p>
+        <div class="tags"><span>HTML5</span><span>CSS3</span><span>Responsive UI</span></div>
+      </div>
+      <div class="card">
+        <h3>Developer Portfolio</h3>
+        <p>Personal portfolio website built from scratch with modern CSS Grid, Flexbox, and deployed via GitHub Pages.</p>
+        <div class="tags"><span>HTML5</span><span>CSS3</span><span>GitHub Pages</span></div>
+      </div>
+    </div>
   </div>
+
+  <div class="container" id="skills">
+    <h2>Technical Stack</h2>
+    <div class="tags">
+      <span>HTML5 Semantic</span>
+      <span>CSS3 / Flexbox / Grid</span>
+      <span>JavaScript (ES6+)</span>
+      <span>React (In Progress)</span>
+      <span>Git & GitHub</span>
+      <span>Responsive Web Design</span>
+    </div>
+  </div>
+
+  <footer>
+    <p>Built by Diogo Inácio • Luanda, Angola • <a href="mailto:inaciodiogo180@gmail.com" style="color: #38bdf8;">inaciodiogo180@gmail.com</a></p>
+  </footer>
 </body>
 </html>
+
+
